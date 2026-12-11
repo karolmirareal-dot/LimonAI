@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ЛИМОН OS — AI Assistant</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0A0C09">
+<meta name="mobile-web-app-capable" content="yes">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,6 +60,7 @@ body {
     color:var(--text);
     display:flex;
     height:100vh;
+    height:100dvh;
     overflow:hidden;
     -webkit-font-smoothing:antialiased;
 }
@@ -3213,6 +3219,19 @@ function getLimonSettings() {
     const known = session && readUsers()[session.toLowerCase()];
     if (known) enter(known.name);
     else { document.body.classList.add("locked"); $id("authUser").focus(); }
+})();
+
+/* ===== Полный экран на телефоне ===== */
+(() => {
+    /* Браузер разрешает полный экран только после касания */
+    if (!matchMedia("(pointer:coarse)").matches) return;
+    const go = event => {
+        if (matchMedia("(display-mode:standalone),(display-mode:fullscreen)").matches) return;
+        if (event.target.closest?.("#attachBtn,#micBtn,.kb-drop")) return;
+        document.removeEventListener("click",go,true);
+        document.documentElement.requestFullscreen?.({navigationUI:"hide"})?.catch(() => {});
+    };
+    document.addEventListener("click",go,true);
 })();
 
 /* ===== Обучение: база знаний из файлов и сайтов ===== */
